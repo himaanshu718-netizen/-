@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Baba Gift ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: black;
+  color: white;
+}
+
+/* glow background */
+body::before {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top, rgba(255,255,255,0.08), transparent 60%);
+  z-index: -1;
+}
+
+/* NAV */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  padding: 15px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(15px);
+  position: sticky;
+  top: 0;
+}
+
+nav a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+nav a:hover {
+  color: white;
+}
+
+/* SECTIONS (3 PAGES INSIDE ONE FILE) */
+section {
+  display: none;
+  text-align: center;
+  padding: 70px 20px;
+}
+
+section.active {
+  display: block;
+}
+
+/* headings */
+h1 {
+  font-size: 42px;
+  font-weight: 600;
+}
+
+h2 {
+  color: rgba(255,255,255,0.6);
+  font-weight: 300;
+}
+
+/* card */
+.card {
+  max-width: 800px;
+  margin: auto;
+  padding: 25px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 18px;
+  backdrop-filter: blur(20px);
+}
+
+/* button */
+button {
+  padding: 12px 25px;
+  border-radius: 30px;
+  border: none;
+  background: white;
+  color: black;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+/* images */
+img {
+  width: 170px;
+  height: 170px;
+  margin: 10px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+/* hearts */
+.heart {
+  position: fixed;
+  color: #ff4d6d;
+  animation: float 6s linear;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-120vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <a onclick="show('home')">घर</a>
+  <a onclick="show('story')">कथा</a>
+  <a onclick="show('memory')">स्मृतिहरू</a>
+</nav>
+
+<!-- 🎵 MUSIC -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-slowmotion.mp3">
+</audio>
+
+<!-- HOME -->
+<section id="home" class="active">
+
+<h1>🎁 जन्मदिनको शुभकामना बाबा</h1>
+<h2>मेरो मनबाट दिएको उपहार ❤️</h2>
+
+<div class="card">
+  <p>यो केवल वेबसाइट होइन, यो तपाईंप्रतिको मेरो माया हो।</p>
+  <button onclick="startMusic()">▶ सुरु गर्नुहोस्</button>
+</div>
+
+</section>
+
+<!-- STORY -->
+<section id="story">
+
+<h1>💌 मेरो प्यारा बाबा</h1>
+
+<div class="card" style="text-align:left; line-height:1.9;">
+
+बाबा,<br><br>
+
+आज तपाईंको जन्मदिन मात्र होइन, यो मेरो लागि धन्यवाद दिने दिन हो।<br><br>
+
+तपाईं मेरो जीवनको पहिलो नायक हुनुहुन्छ। तपाईंले मलाई आफ्नो काम र व्यवहारबाट जीवन सिकाउनुभयो।<br><br>
+
+तपाईंले आफ्नो थकान लुकाएर मेरो भविष्य बनाउनु भयो। तपाईंको हरेक त्याग मेरो जीवनको आधार हो।<br><br>
+
+म सानो हुँदा मैले बुझिनँ, तर आज बुझ्छु तपाईंले मेरो लागि कति धेरै संघर्ष गर्नुभयो।<br><br>
+
+तपाईं मेरो शक्ति, मेरो मार्गदर्शक, र मेरो प्रेरणा हुनुहुन्छ।<br><br>
+
+म वाचा गर्छु बाबा — म तपाईंलाई सधैं गर्व हुने छोरा बन्नेछु।<br><br>
+
+जन्मदिनको धेरै धेरै शुभकामना बाबा ❤️<br>
+म तपाईंलाई सधैं माया गर्छु।
+
+</div>
+
+</section>
+
+<!-- MEMORY -->
+<section id="memory">
+
+<h1>📸 यादहरू</h1>
+
+<div class="card">
+
+<img src="4.jpeg">
+<img src="m.jpeg">
+<img src="m2.jpeg">
+<img src="m3.jpeg">
+
+</div>
+
+</section>
+
+<script>
+
+/* PAGE SWITCH */
+function show(page) {
+  document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+}
+
+/* MUSIC */
+function startMusic() {
+  document.getElementById("music").play();
+  alert("❤️ बाबा, म तपाईंलाई धेरै माया गर्छु");
+}
+
+/* HEARTS */
+setInterval(() => {
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = "❤️";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.top = "100vh";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}, 300);
+
+</script>
+
+</body>
+</html>
